@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Píldora AICLE (2º ESO) — Smart Car Choice: Fuel Consumption</title>
+  <style>
+    :root{
+      --bg:#0b1020; --text:#eef2ff; --muted:#b9c2ff;
+      --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+      --accent:#7aa2ff; --ok:#39d98a; --warn:#ffd166; --bad:#ff5c77;
+      --radius:16px; --shadow:0 10px 28px rgba(0,0,0,.35);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--sans); color:var(--text); line-height:1.35;
+      background:
+        radial-gradient(1100px 650px at 20% 0%, #1a2a6c 0%, transparent 55%),
+        radial-gradient(900px 600px at 90% 20%, #4a148c 0%, transparent 55%),
+        var(--bg);
+    }
+    header{max-width:1050px;margin:0 auto;padding:22px 16px 10px}
+    h1{margin:0 0 6px;font-size:clamp(18px,2.6vw,30px)}
+    .sub{margin:0;color:var(--muted);max-width:88ch}
+    .wrap{max-width:1050px;margin:0 auto;padding:12px 16px 26px;display:grid;gap:14px;grid-template-columns:1.15fr .85fr}
+    @media (max-width: 980px){.wrap{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .inner{padding:14px}
+    .tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);
+         padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.18)}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .box{border:1px solid var(--line);border-radius:14px;padding:10px;background:rgba(0,0,0,.18)}
+    .mono{font-family:var(--mono)}
+    .small{font-size:12px;color:var(--muted)}
+    .big{font-size:18px;font-weight:850}
+    label{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+    select,input,textarea{
+      width:100%;padding:10px 10px;border-radius:12px;border:1px solid var(--line);
+      background:rgba(0,0,0,.2);color:var(--text);outline:none
+    }
+    textarea{min-height:115px;resize:vertical}
+    button{
+      padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+      background:rgba(255,255,255,.08);color:var(--text);cursor:pointer;font-weight:650
+    }
+    button.primary{background:rgba(122,162,255,.28);border-color:rgba(122,162,255,.5)}
+    button:active{transform:translateY(1px)}
+    .hint{
+      margin-top:10px;padding:10px;border-radius:12px;border:1px dashed rgba(255,255,255,.22);
+      background:rgba(255,255,255,.05);color:var(--muted);font-size:13px
+    }
+    .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+    .pill{display:flex;gap:8px;align-items:center;margin-top:10px}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(122,162,255,.9)}
+    details{border-top:1px solid var(--line);background:rgba(0,0,0,.14)}
+    summary{cursor:pointer;padding:12px 14px;list-style:none;font-weight:800}
+    summary::-webkit-details-marker{display:none}
+    .step{padding:0 14px 14px}
+    table{width:100%;border-collapse:collapse;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:rgba(0,0,0,.18)}
+    th,td{padding:10px;border-bottom:1px solid var(--line);font-size:13px;text-align:left;vertical-align:middle}
+    th{color:var(--muted);font-weight:800}
+    tr:last-child td{border-bottom:none}
+    .icon{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:26px;height:26px;border-radius:10px;border:1px solid var(--line);
+      background:rgba(255,255,255,.06);margin-right:6px
+    }
+
+    /* Print-friendly */
+    @media print{
+      body{background:white;color:#111}
+      .card,.box,table{box-shadow:none}
+      .card{border:1px solid #ccc;background:white}
+      .box{border:1px solid #ccc;background:white}
+      .tag,.hint{border:1px solid #ccc;background:white}
+      button{display:none}
+      details{background:white}
+      .small{color:#333}
+      th{color:#333}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>Píldora AICLE (2º ESO): <span class="mono">Smart Car Choice</span> — Fuel Consumption</h1>
+  <p class="sub">
+    <span class="tag">AICLE</span>
+    <span class="tag">2º ESO</span>
+    <span class="tag">Fluency &gt; Accuracy</span>
+    <br/>
+    <b>Goal:</b> Use Maths to choose a car. Use simple English to explain your reasoning (you can mix a little Spanish if needed).
+  </p>
+</header>
+
+<main class="wrap">
+  <!-- STUDENT WORKSHEET -->
+  <section class="card">
+    <div class="inner">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div class="pill"><span class="dot"></span><b>Student worksheet</b></div>
+        <span class="tag">Content + Language + Thinking</span>
+      </div>
+
+      <div class="box" style="margin-top:10px">
+        <b>Scenario / Situación</b>
+        <div class="small">
+          Luis’s family wants to buy a car. Fuel price today is <b class="mono" id="priceLabel">1.32</b> €/L.
+          They drive mostly in the <b>city</b> but sometimes on the <b>road</b>.
+        </div>
+        <div class="hint">
+          <span class="icon">🏙️</span><b>City</b> = more stops / más paradas
+          &nbsp;&nbsp;|&nbsp;&nbsp;
+          <span class="icon">🛣️</span><b>Road</b> = steady speed / velocidad constante
+        </div>
+      </div>
+    </div>
+
+    <!-- A) WARM-UP -->
+    <details open>
+      <summary>A) Warm-up (Culture) — “City vs Road”</summary>
+      <div class="step">
+        <div class="box">
+          <b>Quick questions (talk first)</b>
+          <ul style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>Which driving uses more fuel: <b>city</b> or <b>road</b>? Why?</li>
+            <li>In your town, do people drive more in the city or on the road?</li>
+          </ul>
+        </div>
+
+        <div class="box" style="margin-top:10px">
+          <b>Sentence starters (use 1–2)</b>
+          <div class="small">
+            <span class="mono">I think city/road uses more fuel because…</span><br/>
+            <span class="mono">In my opinion, …</span><br/>
+            <span class="mono">In my town, people usually…</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- B) INPUT + PROCESS -->
+    <details open>
+      <summary>B) Step 1 (Input + Process) — Understand L/100km</summary>
+      <div class="step">
+        <div class="box">
+          <b>Key idea</b>
+          <div class="small">
+            <span class="mono">L/100km</span> means “liters to drive 100 km”.
+            <b>Lower</b> <span class="mono">L/100km</span> = <b class="ok">better</b> (uses less fuel).
+          </div>
+        </div>
+
+        <div class="box" style="margin-top:10px">
+          <b>Car data (you will compare later)</b>
+          <table style="margin-top:10px">
+            <thead>
+              <tr>
+                <th>Car</th>
+                <th class="mono">City (L/100km)</th>
+                <th class="mono">Road (L/100km)</th>
+                <th class="mono">Tank (L)</th>
+              </tr>
+            </thead>
+            <tbody class="small">
+              <tr><td><b>Renault Clio</b></td><td class="mono">6.2</td><td class="mono">4.8</td><td class="mono">45</td></tr>
+              <tr><td><b>Hyundai i30</b></td><td class="mono">7.1</td><td class="mono">5.2</td><td class="mono">50</td></tr>
+              <tr><td><b>Citroën C4</b></td><td class="mono">6.8</td><td class="mono">5.0</td><td class="mono">55</td></tr>
+              <tr><td><b>Fiat Punto</b></td><td class="mono">6.5</td><td class="mono">4.9</td><td class="mono">45</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hint">
+          🧠 <b>Mini check:</b> Which car has the <b>lowest</b> city consumption? Which has the <b>largest</b> tank?
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>C) Step 2 (Process) — Convert to km/L (guided)</summary>
+      <div class="step">
+        <div class="box">
+          <b>Formula</b>
+          <div class="small">
+            <span class="mono">km/L = 100 ÷ (L/100km)</span>
+            <br/>
+            Higher <span class="mono">km/L</span> = <b class="ok">more efficient</b>.
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <div style="flex:1;min-width:230px">
+            <label>Choose ONE car / Elige un coche</label>
+            <select id="carSelect">
+              <option value="clio">Renault Clio</option>
+              <option value="i30">Hyundai i30</option>
+              <option value="c4">Citroën C4</option>
+              <option value="punto">Fiat Punto</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:230px">
+            <label>Fuel price (€/L) / Precio gasolina</label>
+            <input id="fuelPrice" type="number" step="0.01" min="0" value="1.32" />
+          </div>
+        </div>
+
+        <div class="box" style="margin-top:10px">
+          <b>Selected car data</b>
+          <table style="margin-top:10px">
+            <thead><tr><th class="mono">City L/100km</th><th class="mono">Road L/100km</th><th class="mono">Tank (L)</th></tr></thead>
+            <tbody><tr>
+              <td class="mono big" id="dCity">6.2</td>
+              <td class="mono big" id="dRoad">4.8</td>
+              <td class="mono big" id="dTank">45</td>
+            </tr></tbody>
+          </table>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <button class="primary" type="button" id="btnConvert">Convert (auto)</button>
+          <button type="button" id="btnExample1">Show example</button>
+        </div>
+
+        <div class="hint" id="ex1" style="display:none">
+          Example: If <span class="mono">5.0 L/100km</span>, then <span class="mono">km/L = 100 ÷ 5.0 = 20.00</span>.
+        </div>
+
+        <table style="margin-top:10px">
+          <thead><tr><th class="mono">City (km/L)</th><th class="mono">Road (km/L)</th><th>Talk</th></tr></thead>
+          <tbody><tr>
+            <td class="mono big" id="kmlCity">—</td>
+            <td class="mono big" id="kmlRoad">—</td>
+            <td class="small" id="kmlTalk">Click convert.</td>
+          </tr></tbody>
+        </table>
+
+        <div class="box" style="margin-top:10px">
+          <b>Speak (very short)</b>
+          <div class="small">
+            <span class="mono">City km/L is ___</span> • <span class="mono">Road km/L is ___</span> •
+            <span class="mono">Higher is better because…</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- D) CHALLENGE -->
+    <details>
+      <summary>D) Step 3 (HOTS) — Monthly cost + Recommendation</summary>
+      <div class="step">
+        <div class="box">
+          <b>Monthly plan / Plan mensual</b>
+          <div class="small">Default: 600 km city + 200 km road (you can change it)</div>
+          <div class="row" style="margin-top:10px">
+            <div style="flex:1;min-width:230px">
+              <label>City km / km ciudad</label>
+              <input id="kmCity" type="number" step="10" min="0" value="600" />
+            </div>
+            <div style="flex:1;min-width:230px">
+              <label>Road km / km carretera</label>
+              <input id="kmRoad" type="number" step="10" min="0" value="200" />
+            </div>
+          </div>
+        </div>
+
+        <div class="box" style="margin-top:10px">
+          <b>Scaffold (formulas)</b>
+          <div class="small">
+            1) <span class="mono">Liters = (km × L/100km) ÷ 100</span><br/>
+            2) <span class="mono">Cost = liters × €/L</span>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <button class="primary" type="button" id="btnCost">Calculate monthly cost (auto)</button>
+          <button type="button" id="btnExample2">Show example</button>
+        </div>
+
+        <div class="hint" id="ex2" style="display:none">
+          Example: 200 km with <span class="mono">6.0 L/100km</span> → liters = (200×6.0)/100 = 12 L → cost = 12×1.32 = 15.84 €.
+        </div>
+
+        <table style="margin-top:10px">
+          <thead><tr><th class="mono">Liters/month (L)</th><th class="mono">Cost/month (€)</th><th>Note</th></tr></thead>
+          <tbody><tr>
+            <td class="mono big" id="litersMonth">—</td>
+            <td class="mono big" id="costMonth">—</td>
+            <td class="small" id="costNote">Click calculate.</td>
+          </tr></tbody>
+        </table>
+
+        <div class="box" style="margin-top:10px">
+          <b>Recommendation (write 5–6 lines)</b>
+          <div class="small">
+            Use <b>two</b> criteria: <span class="mono">cost</span> + <span class="mono">efficiency (km/L)</span>.
+            (Optional: tank size)
+          </div>
+          <div class="hint">
+            Sentence starters:
+            <div class="small" style="margin-top:6px">
+              <span class="mono">We recommend the ___ because…</span><br/>
+              <span class="mono">The monthly cost is about ___ €, so…</span><br/>
+              <span class="mono">It is more efficient in the city/on the road because…</span><br/>
+              <span class="mono">Compared to ___, ___ is cheaper/more expensive.</span>
+            </div>
+          </div>
+
+          <label>Write here / Escribe aquí</label>
+          <textarea id="finalText" placeholder="We recommend the... because..."></textarea>
+
+          <div class="row" style="margin-top:10px">
+            <button class="primary" type="button" id="btnAutoText">Auto-fill (help)</button>
+            <button type="button" id="btnPrint">Print / Save PDF</button>
+            <button type="button" id="btnReset">Reset</button>
+          </div>
+
+          <div class="hint">
+            ✅ Checklist: numbers + <span class="mono">because</span> + one comparison word (<span class="mono">cheaper</span>, <span class="mono">more efficient</span>, <span class="mono">compared to</span>).
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- E) EXIT TICKET -->
+    <details>
+      <summary>E) Exit ticket (2 min)</summary>
+      <div class="step">
+        <div class="box">
+          <b>Answer (short):</b>
+          <ol style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>What does <span class="mono">L/100km</span> mean?</li>
+            <li>In <span class="mono">km/L</span>, is <b>higher</b> better or worse? Why?</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- SUPPORT + GT ANALYSIS -->
+  <aside class="card">
+    <div class="inner">
+      <div class="pill"><span class="dot"></span><b>Support</b> / Apoyos</div>
+
+      <div class="box" style="margin-top:10px">
+        <b>Word bank</b>
+        <div class="small" style="margin-top:6px">
+          <span class="mono">fuel</span> (gasolina) • <span class="mono">consumption</span> (consumo) •
+          <span class="mono">efficient</span> (eficiente) • <span class="mono">cheaper</span> (más barato) •
+          <span class="mono">monthly cost</span> (coste mensual) • <span class="mono">city</span> / <span class="mono">road</span> •
+          <span class="mono">tank</span> (depósito)
+        </div>
+      </div>
+
+      <div class="box" style="margin-top:10px">
+        <b>Mini goals (I can…)</b>
+        <ul style="margin:8px 0 0 18px;color:var(--muted)">
+          <li>I can explain <span class="mono">L/100km</span>.</li>
+          <li>I can convert to <span class="mono">km/L</span>.</li>
+          <li>I can estimate monthly liters and cost.</li>
+          <li>I can justify a choice with numbers.</li>
+        </ul>
+      </div>
+
+      <div class="box" style="margin-top:10px">
+        <b>Quick teacher view (optional)</b>
+        <div class="small">
+          This sheet is designed for <b>2º ESO</b> with reduced cognitive load:
+          one car at a time + guided formulas + short output.
+        </div>
+      </div>
+
+      <!-- GT analysis (like the director's pill) -->
+      <details style="margin-top:12px">
+        <summary>📌 Análisis para el GT (AICLE)</summary>
+        <div class="step">
+          <div class="box">
+            <b>4Cs</b>
+            <ul style="margin:8px 0 0 18px;color:var(--muted)">
+              <li><b>Content:</b> proporcionalidad, conversión de unidades (L/100km ↔ km/L), cálculo de litros y coste.</li>
+              <li><b>Communication:</b> lenguaje para comparar y justificar (because, cheaper, more efficient…).</li>
+              <li><b>Cognition:</b> LOTS (calcular, convertir) → HOTS (evaluar y recomendar con criterios).</li>
+              <li><b>Culture:</b> decisión real de consumo y precio del combustible (contexto cercano).</li>
+            </ul>
+          </div>
+
+          <div class="box" style="margin-top:10px">
+            <b>Andamiaje (Scaffolding)</b>
+            <ul style="margin:8px 0 0 18px;color:var(--muted)">
+              <li><b>Input:</b> explicación clara de <span class="mono">L/100km</span>, tabla de datos, iconos city/road, word bank.</li>
+              <li><b>Proceso:</b> fórmulas visibles + secuenciación en pasos + ejemplos desplegables + un coche por vez.</li>
+              <li><b>Output:</b> sentence starters + checklist + texto final corto (5–6 líneas).</li>
+            </ul>
+          </div>
+
+          <div class="box" style="margin-top:10px">
+            <b>Evaluación rápida (formativa)</b>
+            <ul style="margin:8px 0 0 18px;color:var(--muted)">
+              <li>Cálculo correcto (conversión + coste) + uso de 2 criterios en la recomendación.</li>
+              <li>Comunicación: mensaje claro (fluency over accuracy), uso mínimo de 2 conectores / comparativos.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <div class="row" style="margin-top:12px">
+        <button type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+  // Data (from the original worksheet idea)
+  const cars = {
+    clio:  {name:"Renault Clio", city:6.2, road:4.8, tank:45},
+    i30:   {name:"Hyundai i30",  city:7.1, road:5.2, tank:50},
+    c4:    {name:"Citroën C4",   city:6.8, road:5.0, tank:55},
+    punto: {name:"Fiat Punto",   city:6.5, road:4.9, tank:45},
+  };
+
+  const $ = (id)=>document.getElementById(id);
+  const num = (id)=>parseFloat($(id).value);
+  const f2 = (x)=> (isFinite(x) ? x.toFixed(2) : "—");
+  const safeDiv = (a,b)=> (isFinite(a)&&isFinite(b)&&b!==0 ? a/b : NaN);
+
+  function updatePriceLabel(){
+    $("priceLabel").textContent = f2(num("fuelPrice"));
+  }
+
+  function loadCar(){
+    const key = $("carSelect").value;
+    const c = cars[key];
+    $("dCity").textContent = c.city.toFixed(1);
+    $("dRoad").textContent = c.road.toFixed(1);
+    $("dTank").textContent = c.tank.toFixed(0);
+
+    // Clear computed results when switching
+    $("kmlCity").textContent = "—";
+    $("kmlRoad").textContent = "—";
+    $("kmlTalk").textContent = "Click convert.";
+    $("litersMonth").textContent = "—";
+    $("costMonth").textContent = "—";
+    $("costNote").textContent = "Click calculate.";
+  }
+
+  function toggle(id){
+    const el = $(id);
+    el.style.display = (el.style.display === "none" ? "block" : "none");
+  }
+
+  function convert(){
+    const key = $("carSelect").value;
+    const c = cars[key];
+    const kmlCity = safeDiv(100, c.city);
+    const kmlRoad = safeDiv(100, c.road);
+
+    $("kmlCity").textContent = f2(kmlCity);
+    $("kmlRoad").textContent = f2(kmlRoad);
+
+    if(isFinite(kmlCity) && isFinite(kmlRoad)){
+      $("kmlTalk").innerHTML =
+        `Higher <span class="mono">km/L</span> = <span class="ok"><b>more efficient</b></span>. (City: ${f2(kmlCity)} / Road: ${f2(kmlRoad)})`;
+    }else{
+      $("kmlTalk").innerHTML = `<span class="bad"><b>Check</b></span> the values.`;
+    }
+  }
+
+  function calcCost(){
+    const key = $("carSelect").value;
+    const c = cars[key];
+    const price = num("fuelPrice");
+    const kmCity = Math.max(0, num("kmCity") || 0);
+    const kmRoad = Math.max(0, num("kmRoad") || 0);
+
+    // Liters = (km * L/100km)/100
+    const litersCity = (kmCity * c.city) / 100;
+    const litersRoad = (kmRoad * c.road) / 100;
+    const liters = litersCity + litersRoad;
+    const cost = liters * price;
+
+    $("litersMonth").textContent = f2(liters);
+    $("costMonth").textContent = f2(cost);
+
+    if(isFinite(cost)){
+      $("costNote").innerHTML =
+        `City: <span class="mono">${f2(litersCity)} L</span> + Road: <span class="mono">${f2(litersRoad)} L</span>.`;
+    }else{
+      $("costNote").innerHTML = `<span class="bad"><b>Check</b></span> inputs.`;
+    }
+  }
+
+  function autoText(){
+    // Uses current selected car + current plan + current price
+    const key = $("carSelect").value;
+    const c = cars[key];
+    const price = num("fuelPrice");
+    const kmCity = Math.max(0, num("kmCity") || 0);
+    const kmRoad = Math.max(0, num("kmRoad") || 0);
+
+    const kmlCity = safeDiv(100, c.city);
+    const kmlRoad = safeDiv(100, c.road);
+
+    const liters = ((kmCity*c.city)/100) + ((kmRoad*c.road)/100);
+    const cost = liters * price;
+
+    $("finalText").value =
+`We recommend the ${c.name}.
+It is efficient: City ${f2(kmlCity)} km/L and Road ${f2(kmlRoad)} km/L.
+Our plan is ${kmCity} km city + ${kmRoad} km road per month.
+The monthly fuel cost is about ${f2(cost)} €.
+Therefore, it is a good option because it helps to save fuel.`;
+  }
+
+  function resetAll(){
+    $("carSelect").value = "clio";
+    $("fuelPrice").value = 1.32;
+    $("kmCity").value = 600;
+    $("kmRoad").value = 200;
+    $("finalText").value = "";
+    updatePriceLabel();
+    loadCar();
+    $("ex1").style.display = "none";
+    $("ex2").style.display = "none";
+  }
+
+  // Events
+  $("carSelect").addEventListener("change", loadCar);
+  $("fuelPrice").addEventListener("input", updatePriceLabel);
+  $("btnConvert").addEventListener("click", convert);
+  $("btnCost").addEventListener("click", calcCost);
+  $("btnAutoText").addEventListener("click", autoText);
+  $("btnExample1").addEventListener("click", ()=>toggle("ex1"));
+  $("btnExample2").addEventListener("click", ()=>toggle("ex2"));
+  $("btnPrint").addEventListener("click", ()=>window.print());
+  $("btnReset").addEventListener("click", resetAll);
+
+  // Init
+  updatePriceLabel();
+  loadCar();
+</script>
+</body>
+</html>
